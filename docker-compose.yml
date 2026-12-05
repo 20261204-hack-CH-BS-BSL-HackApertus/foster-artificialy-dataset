@@ -1,0 +1,56 @@
+name: foster-artificialy-dataset
+
+x-worker: &worker
+  image: ${DATASET_IMAGE:-foster-artificialy-dataset:dev}
+  build:
+    context: .
+  network_mode: none
+  read_only: true
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,noexec,mode=1777
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  restart: "no"
+  deploy:
+    resources:
+      limits:
+        cpus: "1"
+        memory: 1G
+  logging:
+    driver: local
+    options:
+      max-size: "2m"
+      max-file: "2"
+
+services:
+  verify:
+    <<: *worker
+
+  prepare:
+    <<: *worker
+    profiles: [batch]
+    entrypoint: ["python3", "/opt/foster-dataset/prepare.py"]
+    command: ["--train-csv", "/input/train.csv", "--schema", "/input/schema.json", "--output-dir", "/output/run-1"]
+    volumes:
+      - type: bind
+        source: ${DATASET_INPUT_DIR:-./private/input}
+        target: /input
+        read_only: true
+        bind:
+          create_host_path: false
+      - prepared:/output
+
+  review:
+    <<: *worker
+    profiles: [batch]
+    entrypoint: ["python3", "/opt/foster-dataset/review.py"]
+    command: ["--help"]
+    volumes:
+      - prepared:/output:ro
+      - reviews:/state
+    logging:
+      driver: none
+
+volumes:
+  prepared: {}
+  reviews: {}

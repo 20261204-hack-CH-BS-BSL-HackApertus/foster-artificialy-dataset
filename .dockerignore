@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!.dockerignore
+!invoice_schema.py
+!ledger.py
+!prepare.py
+!review.py
+!test_prepare.py
+!test_review.py
