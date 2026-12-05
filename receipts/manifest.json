@@ -1,0 +1,80 @@
+{
+  "augmentation": "Training only. Reformat the same evidence and reorder the instruction. No new underlying invoices.",
+  "augmentation_examples": 322,
+  "field_count": 15,
+  "field_observations": {
+    "currency": 400,
+    "due_on": 400,
+    "issued_on": 400,
+    "issuer.address.city": 400,
+    "issuer.address.country": 400,
+    "issuer.address.house_number": 400,
+    "issuer.address.street": 400,
+    "issuer.address.zip": 400,
+    "issuer.name": 400,
+    "issuer.uid": 371,
+    "number": 392,
+    "payment.iban": 380,
+    "payment.reference": 260,
+    "subtotal": 400,
+    "total": 386
+  },
+  "format": "foster-decision-corpus-v1",
+  "heldout_ids_sha256": "01e27ae5dd131be019d0ef9db039d75961647c0860c7c3a8b5f3182d93ed1e47",
+  "issuer_grouping": "Connected components of normalized printed names, tax identifiers and uniquely resolved registry vendors. Sources with no identity evidence share an unknown group.",
+  "issuer_overlap": 0,
+  "ledger_sha256": "da085e7e634b5e34a338ff47800265d7730214bf35da7ac1c90f0e8a9cd8f41c",
+  "prepared_dispositions": {
+    "train": {
+      "not_pay": 384,
+      "pay": 260
+    },
+    "validation": {
+      "not_pay": 40,
+      "pay": 38
+    }
+  },
+  "prepared_examples": {
+    "train": 644,
+    "validation": 78
+  },
+  "printed_name_overlap": 0,
+  "printed_uid_overlap": 0,
+  "review_queue_by_field": {
+    "issuer.uid": 29,
+    "number": 8,
+    "payment.iban": 20,
+    "payment.reference": 140,
+    "total": 14
+  },
+  "review_queue_items": 211,
+  "schema_sha256": "956e6fa964ebe33f48d0e9ecab225b73a6fa96e5fa276c649f02ddb7e2f7c06f",
+  "source": "organizer annotated training CSV",
+  "source_dispositions": {
+    "train": {
+      "not_pay": 192,
+      "pay": 130
+    },
+    "validation": {
+      "not_pay": 40,
+      "pay": 38
+    }
+  },
+  "source_invoices": 400,
+  "source_sha256": "c21fc67d11707ac268f24c62117b82db0b905e83d9f8dc13e3b3a5a569ecd5bd",
+  "split_invoices": {
+    "train": 322,
+    "validation": 78
+  },
+  "split_issuer_groups": {
+    "train": 112,
+    "validation": 21
+  },
+  "split_salt": "foster-artificialy-issuer-v1",
+  "task": "Decision given organizer printed-field annotations and optional registry flags; English prompts",
+  "training_slice": {
+    "eval": 32,
+    "train": 64
+  },
+  "training_slice_sha256": "80d1456ed149fc69b88a242dccb880c809a57af9b0bfee37c39d6b0270a90ccc"
+}

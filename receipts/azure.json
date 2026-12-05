@@ -1,0 +1,58 @@
+{
+  "artifact_fingerprints": {
+    "lineage.jsonl": {
+      "bytes": 297932,
+      "sha256": "f56e90845e3084ce83e08b8c9f080b01d49814e4a58dbff9593868c5cd47bb41"
+    },
+    "manifest.json": {
+      "bytes": 2339,
+      "sha256": "442ee3c0157120e5aed4eb12248c22e1f65e7019bf594aaccca6beba969d94c7"
+    },
+    "ontology.json": {
+      "bytes": 2725,
+      "sha256": "d7674c2413d5d3a06898f8888431bfe555e534899ba16c75aaba38337fdda43c"
+    },
+    "review-queue.jsonl": {
+      "bytes": 58153,
+      "sha256": "a28a802f9176883ba5cda896f29a244acba0a938e5d95624618d42f68ff73507"
+    },
+    "sft.jsonl": {
+      "bytes": 733914,
+      "sha256": "f7d047584db33e976194a6cc55215db09085814fe333e70020c5040d75ee42be"
+    },
+    "training-slice.json": {
+      "bytes": 87154,
+      "sha256": "80d1456ed149fc69b88a242dccb880c809a57af9b0bfee37c39d6b0270a90ccc"
+    }
+  },
+  "effective_uid": 65534,
+  "end_utc": "2026-12-05T01:46:06+00:00",
+  "environment": "Ubuntu 24.04",
+  "execution": "job-apertus-sandbox-jyjckuy",
+  "image": "acrapertus8e27a79552.azurecr.io/workbench/foster-verify@sha256:e1aa94c65e03e5c4e0b574cb3e015307702c66fb2cc41f928ed7dc7cee446216",
+  "private_artifact_readback": "ETag matched original and byte length/SHA-256 verified for all six artifacts",
+  "real_queue_read": "Verified empty history for first queue item; no annotations submitted",
+  "scope": "Structured organizer training labels and fixed registry; no PDF extraction or competition-test score.",
+  "source_sha256": {
+    "elsinore.sqlite": "da085e7e634b5e34a338ff47800265d7730214bf35da7ac1c90f0e8a9cd8f41c",
+    "extraction.schema.json": "956e6fa964ebe33f48d0e9ecab225b73a6fa96e5fa276c649f02ddb7e2f7c06f",
+    "invoice_schema.py": "25b27d7234c1ae2d3bfc0836cf6a062bc2c702eb60d3dc9213c573cd2b4eb0c1",
+    "ledger.py": "206d96c5f928861e84499ab8b006e85c7436a0bd6267407b4339d8f11c418c9b",
+    "prepare.py": "bdd43f7e1343a1268c9a5eab5897f2f920800b05ec14efdd54e787c6fe40b63d",
+    "review.py": "42047ba237491b62d97242ba509a173fbadad21207043d22ee1a1df4e00e51d3",
+    "test_prepare.py": "d7c1a20ad5cf622d0da46894e28905e03f243ec7d7ad329cc65a64ce87497847",
+    "test_review.py": "dfa9b1d78739d443e54b5a92ce647b37f5321d6bbe0aa650cfd0bd34abfe9a35",
+    "train.csv": "c21fc67d11707ac268f24c62117b82db0b905e83d9f8dc13e3b3a5a569ecd5bd"
+  },
+  "start_utc": "2026-12-05T01:45:34+00:00",
+  "status": "Succeeded",
+  "unit_tests": {
+    "data_preparation": 5,
+    "logs_sha256": [
+      "30a1e36657e742ddafb3cb79ba194d069c7c4c1c165b6869df0f1f9743477865",
+      "ac1c85fedb3f00c8c2fa351cda673e90c34fc71c34ae1646ee23e1cc38d113a2"
+    ],
+    "operator_review": 2,
+    "status": "passed"
+  }
+}
