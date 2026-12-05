@@ -44,12 +44,14 @@ docker compose run --rm review --queue /output/run-1/review-queue.jsonl \
 
 ## Apple silicon
 
-Use an ARM64 image built in the Linux sandbox. Set `DATASET_ARM64_IMAGE` to its registry reference (preferably by digest) and authenticate to the registry with your own credentials. Run the same synthetic verification on the Mac.
+Azure Container Registry run `dtds` passed all seven synthetic tests on the Ubuntu 24.04 ARM64 image below. On the verification Mac, Apple `container` 1.0.0 help confirmed the command syntax. Its API server was unregistered, so native macOS execution remains unverified. Sign in to the project's registry with your own account.
 
-Utilice una imagen ARM64 compilada en el entorno Linux. Asigne su referencia de registro (preferiblemente con su huella) a `DATASET_ARM64_IMAGE` y autentíquese en el registro con sus credenciales. Ejecute la misma verificación con datos generados en el Mac.
+La compilación `dtds` de Azure Container Registry superó las siete pruebas con datos generados en la imagen ARM64 de Ubuntu 24.04 indicada abajo. En el Mac de verificación, la ayuda de Apple `container` 1.0.0 confirmó la sintaxis. El servidor de API estaba sin registrar, por lo que queda pendiente la ejecución nativa en macOS. Autentíquese en el registro del proyecto con su cuenta.
 
 ```sh
+DATASET_ARM64_IMAGE=acrapertus8e27a79552.azurecr.io/foster-artificialy-dataset@sha256:179374f78545bdc23d0c3d2ef27e6a708ee3c61602cfb3d77a87391e54f12484
 container system start
+container registry login acrapertus8e27a79552.azurecr.io
 container image pull --platform linux/arm64 "$DATASET_ARM64_IMAGE"
 container run --rm --platform linux/arm64 "$DATASET_ARM64_IMAGE"
 ```
