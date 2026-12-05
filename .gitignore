@@ -51,5 +51,11 @@ id_ed25519
 
 # Python environments and generated weights
 .venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
 *.pth
+*.pkl
+*.ckpt
 /checkpoints/
