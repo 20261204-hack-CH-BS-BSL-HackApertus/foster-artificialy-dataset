@@ -25,6 +25,11 @@ __pycache__/
 
 .env
 .env.*
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.staging
 !.env.example
 *.key
 *.pem
@@ -35,8 +40,10 @@ __pycache__/
 *.seed
 wallet.json
 keystore/
+credentials.json
 credentials*.json
 service-account*.json
+gha-creds-*.json
 .aws/
 .gcloud/
 .azure/
@@ -53,3 +60,14 @@ id_ed25519
 .venv/
 *.pth
 /checkpoints/
+
+# Source maps and Terraform hygiene
+*.map
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!.tfvars.example
+!*.tfvars.example
