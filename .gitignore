@@ -71,3 +71,9 @@ id_ed25519
 *.tfvars.json
 !.tfvars.example
 !*.tfvars.example
+
+# Nested secrets and temporary workspaces
+secrets/
+tmp/
+.runtime/
+private/
